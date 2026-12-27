@@ -1,0 +1,3 @@
+{ "version": "0.2.0", "configurations": [{
+  "name": "API (mock models)", "type": "debugpy", "request": "launch", "module": "uvicorn",
+  "args": ["app.main:app", "--reload"], "env": {"MOCK_MODELS": "1"} }] }

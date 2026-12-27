@@ -1,0 +1,19 @@
+services:
+  redis:
+    image: redis:7-alpine
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    environment: {REDIS_URL: "redis://redis:6379/0"}
+    volumes: ["data:/data"]
+    depends_on: [redis]
+  worker:                     # scale with: docker compose up --scale worker=3
+    build: .
+    command: rq worker media --url redis://redis:6379/0
+    env_file: .env
+    environment: {REDIS_URL: "redis://redis:6379/0"}
+    volumes: ["data:/data"]
+    depends_on: [redis]
+volumes:
+  data:

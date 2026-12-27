@@ -1,0 +1,13 @@
+# Adds automatic HTTPS. Use only if you have a domain pointing at your server:
+#   DOMAIN=demo.example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  api:
+    ports: !reset []
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN} --to api:8000
+    volumes: ["caddy:/data"]
+    depends_on: [api]
+volumes:
+  caddy:
